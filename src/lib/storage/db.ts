@@ -85,6 +85,7 @@ const defaultSettings = {
   theme: 'auto' as const,
   defaultUpdateInterval: 30,
   enableNotifications: true,
+  actionClickBehavior: 'popup' as const,
   maxArticlesPerFeed: 500,
   articleRetentionDays: 30,
   openLinksInNewTab: true,
@@ -179,6 +180,7 @@ export function normalizeSettings(partial: Partial<Settings>): Settings {
       : defaultSettings.aiPrimaryProviderName,
     aiFallbackProviders: normalizeAIProviderSettings(partial.aiFallbackProviders, primaryId),
     aiAutoDigest: partial.aiAutoDigest ?? defaultSettings.aiAutoDigest,
+    actionClickBehavior: partial.actionClickBehavior === 'reader' ? 'reader' : 'popup',
   };
 }
 

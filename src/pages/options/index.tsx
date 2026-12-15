@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import i18n, { setStoredLanguage, type AppLanguage } from '@/lib/i18n';
 import { GITHUB_REPO_URL } from '@/lib/utils';
+import { applyActionClickBehavior } from '@/lib/chrome/action';
 import '@/index.css';
 
 type SettingsSection = 'general' | 'feeds-storage' | 'reading' | 'translation' | 'ai-services';
@@ -345,6 +346,27 @@ const Options: React.FC = () => {
               <option value="dark">{t('settings.themeDark')}</option>
               <option value="auto">{t('settings.themeAuto')}</option>
             </select>
+          </div>
+
+          {/* Action Click Behavior */}
+          <div>
+            <label className="block text-sm font-medium text-ink-secondary mb-2">
+              {t('settings.actionClickBehavior')}
+            </label>
+            <select
+              value={settings.actionClickBehavior ?? 'popup'}
+              onChange={async (e) => {
+                const actionClickBehavior = e.target.value as Settings['actionClickBehavior'];
+                setSettings({ ...settings, actionClickBehavior });
+                await updateSettings({ actionClickBehavior });
+                await applyActionClickBehavior(actionClickBehavior);
+              }}
+              className="w-full px-3 py-2 border border-hairline-strong rounded-lg bg-surface-paper text-ink-primary"
+            >
+              <option value="popup">{t('settings.actionClickPopup')}</option>
+              <option value="reader">{t('settings.actionClickReader')}</option>
+            </select>
+            <p className="mt-1 text-xs text-ink-muted">{t('settings.actionClickBehaviorDesc')}</p>
           </div>
 
           {/* Keyboard Shortcuts */}
